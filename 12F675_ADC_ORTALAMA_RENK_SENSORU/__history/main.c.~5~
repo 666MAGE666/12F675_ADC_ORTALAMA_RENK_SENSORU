@@ -1,0 +1,80 @@
+//!#include <main.h>
+//!
+//!void main()
+//!{
+//!
+//!   while(TRUE)
+//!   {
+//!
+//!
+//!      //TODO: User Code
+//!   }
+//!
+//!}
+
+#include <12F675.h>
+#device ADC=10
+
+// Dahili osilatör kullan, MCLR pinini giriþ yap, watchdog kapalý
+#fuses INTRC_IO, NOMCLR, NOWDT, NOPROTECT, BROWNOUT
+#use delay(clock=4000000)
+
+// Deðiþkenler
+unsigned int32 toplam = 0;
+unsigned int16 ortalama = 0;
+unsigned int8 ornek_sayaci = 0;
+//!int1_t veri_hazir = 0;
+
+#int_TIMER0
+void timer0_kesmesi() {
+   // 4MHz kristal ve 1:32 Prescaler ile:
+   // Her 1ms için Timer0 baþlangýcý 131 olmalý (256 - 125)
+   // Biz 10ms'de bir örnek almak istiyoruz.
+   
+   static int ms_sayac = 0;
+   set_timer0(131); // 1ms'lik periyot
+   
+   ms_sayac++;
+   if(ms_sayac >= 10) { // 10ms dolduðunda
+      ms_sayac = 0;
+      
+      if(ornek_sayaci < 50) {
+         toplam += read_adc();
+         ornek_sayaci++;
+      }
+      
+      if(ornek_sayaci >= 50) {
+         ortalama = (unsigned int16)(toplam / 50);
+         toplam = 0;
+         ornek_sayaci = 0;
+//!         veri_hazir = 1;
+      }
+   }
+}
+
+void main() {
+   // Port Ayarlarý
+   setup_adc_ports(sAN0); // AN0 (Pin 7) Analog giriþ
+   setup_adc(ADC_CLOCK_INTERNAL);
+   set_adc_channel(0);
+   
+   // Timer0 Ayarlarý (4MHz için)
+   // Prescaler 1:32 seçildi. 1ms @ 4MHz için hesap:
+   // (1/1MHz) * 32 * (256-131) = 0.004 saniye (4ms) -> 1ms için ayar:
+   setup_timer_0(RTCC_INTERNAL | RTCC_DIV_32);
+   set_timer0(131); 
+
+   enable_interrupts(INT_TIMER0);
+   enable_interrupts(GLOBAL);
+
+   while(TRUE) {
+      if(veri_hazir) {
+         // Burada 'ortalama' deðerini kullanarak 5 rengi ayýrt edebilirsin
+         // Örnek:
+         // if(ortalama < 200) // Renk 1
+         // else if(ortalama < 400) // Renk 2...
+         
+         veri_hazir = 0;
+      }
+   }
+}

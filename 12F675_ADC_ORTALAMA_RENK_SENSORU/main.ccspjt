@@ -1,0 +1,50 @@
+[PROJECT]
+Target=main.hex
+Processor_Text=PIC12F675
+CCSVerions=5.049
+Compiler=PCM
+CCSVersion=5.049
+[Target Data]
+FileList=main.c
+[Directories]
+Include=
+[C:\Users\ACER\Desktop\PROJE_YEDEKLERI\ccs_c pickit2\main]
+Type=4
+[mru-list]
+1=main.c
+
+[ProjectLog]
+Days=2
+D1=05-02-2026
+D1_L=2
+D1_L1=[51234]Project Opened.
+D1_L2=[56600]Project Closed.
+D2=06-02-2026
+D2_L=8
+D2_L1=[57028]Project Opened.
+D2_L2=[57082]Started Editing.
+D2_L3=[58009]Stopped Editing.
+D2_L4=[58152]Started Editing.
+D2_L5=[58617]Stopped Editing.
+D2_L6=[58852]Started Editing.
+D2_L7=[59417]Stopped Editing.
+TotalEdit=18
+TotalDebug=0
+D2_E=18
+D2_D=0
+D2_L8=[59961]Project Closed.
+
+[Opened Files]
+1=main.c
+t1=29
+Count=1
+2=main.h
+t2=1
+[main.c]
+Type=4
+
+[defines]
+buildcount=16
+[Units]
+Count=1
+1=main (main)

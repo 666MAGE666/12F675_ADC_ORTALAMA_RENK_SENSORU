@@ -1,0 +1,67 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+019.6   C1OUT
+020     @SCRATCH
+021     @SCRATCH
+021     _RETURN_
+022     @SCRATCH
+023     @SCRATCH
+024     @INTERRUPT_AREA
+025     @INTERRUPT_AREA
+026     @INTERRUPT_AREA
+027     @INTERRUPT_AREA
+028     @INTERRUPT_AREA
+029     @INTERRUPT_AREA
+02A     @INTERRUPT_AREA
+02B     @INTERRUPT_AREA
+02C-02D toplam
+02E-02F ortalama
+030     ornek_sayaci
+031     timer0_kesmesi.ms_sayac
+032-033 @DIV1616.P1
+034-035 @DIV1616.P1
+036     @DIV1616.@SCRATCH1
+09B-09C @READ_PROGRAM_MEMORY8.P1
+
+ROM Allocation:
+00003C  timer0_kesmesi
+00005F  @DIV1616
+00008D  @cinit1
+00008D  MAIN
+00009F  @cinit2
+
+Project Directory:
+    C:\Users\ACER\Desktop\PROJE_YEDEKLERI\ccs_c pickit2\
+
+Project Files:
+    main.c                                                  [06-Þub-26 16:25  CRC=2DCBE201]
+    main.h                                                  [05-Þub-26 14:13  CRC=D872A938]
+    ..\..\..\..\..\Program Files (x86)\PICC\Devices\12F675.h [08-Eyl-15 15:14  CRC=FF0B0280]
+
+Source signature=04549039
+Program memory checksum=0000
+Program memory CRC=0000
+Hex file CRC=2C9B
+
+Units:
+    main (main)
+
+Compiler Settings:
+    Processor:      PIC12F675
+    Pointer Size:   8
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:       CCS5
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX8:       main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA
